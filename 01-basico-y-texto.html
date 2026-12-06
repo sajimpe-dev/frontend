@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     NIVEL 1: ESTRUCTURA BÁSICA Y ETIQUETAS DE TEXTO
+     Archivo: 01-basico-y-texto.html
+     ========================================================================== -->
+
+
+<!-- 1. DECLARACIÓN DEL TIPO DE DOCUMENTO (<!DOCTYPE html>) -->
+<!-- Indica al navegador que este archivo está escrito en HTML5 (la versión moderna).
+     Debe ser SIEMPRE la primera línea del archivo, antes incluso de cualquier comentario. -->
+
+
+<!-- 2. ETIQUETA RAÍZ -->
+<!-- Envuelve absolutamente todo el contenido de la página.
+     El atributo lang="es" indica el idioma principal (clave para buscadores y accesibilidad). -->
+<html lang="es">
+
+
+<!-- 3. CABECERA DEL DOCUMENTO (<head>) -->
+<!-- Contiene información técnica sobre la página (metadatos).
+     Nada de lo que pongas aquí dentro se verá directamente en el lienzo de la web. -->
+<head>
+    <!-- Permite usar tildes, eñes (ñ) y emojis sin que salgan símbolos raros -->
+    <meta charset="UTF-8">
+
+    <!-- Hace que la web se adapte bien a pantallas de móviles y tablets (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- El texto que aparece en la pestaña del navegador -->
+    <title>Nivel 1: Básico y Texto en HTML</title>
+</head>
+
+
+<!-- 4. CUERPO DEL DOCUMENTO (<body>) -->
+<!-- Aquí dentro va TODO lo que el usuario va a ver en la pantalla. -->
+<body>
+
+
+    <!-- ======================================================================
+         SECCIÓN A: ENCABEZADOS (TÍTULOS)
+         Van del h1 al h6 según su jerarquía e importancia, NO por su tamaño.
+         ====================================================================== -->
+
+    <!-- h1: El título más importante de la página. Debe haber SOLO UNO por página. -->
+    <h1>Guía de HTML: Nivel 1 (Título Principal)</h1>
+
+    <!-- h2: Títulos de secciones principales -->
+    <h2>1. Jerarquía de Encabezados</h2>
+
+    <!-- h3, h4, h5, h6: Subtítulos cada vez más específicos dentro de una sección -->
+    <h3>Esto es un subtítulo de nivel 3</h3>
+    <h4>Esto es un subtítulo de nivel 4</h4>
+    <h5>Esto es un subtítulo de nivel 5</h5>
+    <h6>Esto es un subtítulo de nivel 6 (el menos importante)</h6>
+
+
+    <!-- hr: Crea una línea horizontal. Se usa para separar temas o secciones distintas.
+         Nota: Es una etiqueta "vacía" (no tiene etiqueta de cierre </hr>). -->
+    <hr>
+
+
+    <!-- ======================================================================
+         SECCIÓN B: PÁRRAFOS Y FORMATO DE TEXTO
+         ====================================================================== -->
+    <h2>2. Párrafos y Énfasis en el Texto</h2>
+
+
+    <!-- p: Define un párrafo. Los navegadores añaden un margen arriba y abajo automáticamente. -->
+    <p>Esto es un párrafo normal. En HTML, aunque des muchos espacios o saltos de línea
+       dentro de tu código, el navegador los juntará todos en una sola línea continua.</p>
+
+
+    <!-- br: Salto de línea forzado (Break). Úsalo solo para cosas como direcciones o poemas,
+         nunca para separar párrafos. Tampoco tiene etiqueta de cierre. -->
+    <p>Calle Falsa 123,<br>28030 Madrid,<br>España.</p>
+
+
+    <p>Dentro de un párrafo podemos destacar palabras de distintas formas:</p>
+
+    <p>
+        <!-- strong: Texto en NEGRITA con importancia semántica (indica que algo es muy importante). -->
+        Este texto tiene <strong>mucha importancia</strong>. <br>
+
+        <!-- em: Texto en CURSIVA con énfasis (cambia la entonación al leerlo). -->
+        Este texto tiene un <em>énfasis especial</em>. <br>
+
+        <!-- mark: Resalta el texto como si usaras un rotulador fluorescente amarillo. -->
+        Este texto está <mark>resaltado o marcado</mark>. <br>
+
+        <!-- small: Para letra pequeña, como avisos legales o derechos de autor. -->
+        Esto es <small>letra pequeña para notas secundarias</small>. <br>
+
+
+        <!-- del e ins: Texto tachado (eliminado) y texto subrayado (insertado). -->
+        El precio anterior era <del>50€</del>, ahora es <ins>35€</ins>. <br>
+
+
+        <!-- sub y sup: Subíndices y superíndices (útiles para fórmulas o exponentes). -->
+        Fórmula del agua: H<sub>2</sub>O. Fórmula de Einstein: E = mc<sup>2</sup>.
+    </p>
+
+
+    <hr>
+
+
+    <!-- ======================================================================
+         SECCIÓN C: CONTENEDORES GENÉRICOS (DIV Y SPAN)
+         No tienen ningún significado especial. Sirven para agrupar cosas y
+         luego darles estilo con CSS o manipularlas con JavaScript.
+         ====================================================================== -->
+    <h2>3. Contenedores Genéricos (Bloque vs En Línea)</h2>
+
+
+    <!-- div: Contenedor de BLOQUE. Ocupa todo el ancho disponible y fuerza un salto de línea. -->
+    <div>
+        <p>Este párrafo está dentro de un <strong>div</strong>. El div actúa como una caja invisible que agrupa elementos.</p>
+    </div>
+
+
+    <!-- span: Contenedor EN LÍNEA. Solo ocupa el espacio de su contenido y no rompe la línea. -->
+    <p>Este párrafo tiene una palabra aislada dentro de un <span>span</span> para poder modificarla sola en el futuro.</p>
+
+
+</body>
+</html>

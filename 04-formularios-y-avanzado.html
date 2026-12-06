@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     NIVEL 4: FORMULARIOS Y ELEMENTOS AVANZADOS
+     Archivo: 04-formularios-y-avanzado.html
+     ========================================================================== -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel 4: Formularios y Avanzado</title>
+</head>
+<body>
+
+
+    <h1>Guía de HTML: Nivel 4 (Formularios e Interacción)</h1>
+
+
+    <!-- ======================================================================
+         PARTE 1: ESTRUCTURA DE UN FORMULARIO
+         form: Contenedor que recoge todos los datos del usuario para enviarlos.
+         - action: URL o archivo del servidor que recibirá los datos (ej. "procesar.php").
+         - method: Cómo se envían los datos:
+             * "GET": Los datos viajan visibles en la barra de direcciones (para búsquedas).
+             * "POST": Los datos viajan dentro de la petición, no en la URL (para contraseñas y registros).
+               OJO: POST no cifra nada; lo que protege de verdad los datos es HTTPS.
+         ====================================================================== -->
+    <form action="#" method="POST">
+
+
+        <!-- fieldset: Agrupa visualmente campos relacionados dibujando un recuadro. -->
+        <fieldset>
+            <!-- legend: Título que aparece incrustado en el borde del fieldset. -->
+            <legend>1. Datos Personales (Inputs de Texto y Validación)</legend>
+
+
+            <!-- REGLA DE ACCESIBILIDAD: Todo <input> debe tener su <label>.
+                 El atributo for="nombre" del label debe coincidir exactamente con el id="nombre" del input.
+                 (Si haces clic en el texto del label en el navegador, el cursor salta solo al cuadro). -->
+            <p>
+                <label for="nombre">Nombre completo (Obligatorio):</label><br>
+                <!-- type="text": Campo de texto de una sola línea.
+                     name: Nombre de la variable con la que el servidor recibirá el dato (¡vital!).
+                     placeholder: Texto de ayuda gris que desaparece al escribir.
+                     required: Impide enviar el formulario si este campo está vacío. -->
+                <input type="text" id="nombre" name="usuario_nombre" placeholder="Ej. Ana García" required>
+            </p>
+
+
+            <p>
+                <label for="correo">Correo electrónico:</label><br>
+                <!-- type="email": Valida automáticamente que el texto tenga formato de correo (@). -->
+                <input type="email" id="correo" name="usuario_email" placeholder="ana@ejemplo.com" required>
+            </p>
+
+
+            <p>
+                <label for="clave">Contraseña:</label><br>
+                <!-- type="password": Oculta los caracteres con puntos o asteriscos.
+                     minlength / maxlength: Exige un mínimo o máximo de caracteres. -->
+                <input type="password" id="clave" name="usuario_password" minlength="6" maxlength="12" required>
+            </p>
+
+
+            <p>
+                <label for="edad">Edad (entre 18 y 99):</label><br>
+                <!-- type="number": Solo permite números. min y max limitan el rango. -->
+                <input type="number" id="edad" name="usuario_edad" min="18" max="99" value="20">
+            </p>
+
+
+            <p>
+                <label for="nacimiento">Fecha de nacimiento:</label><br>
+                <!-- type="date": Muestra un calendario nativo del navegador. -->
+                <input type="date" id="nacimiento" name="usuario_fecha">
+            </p>
+        </fieldset>
+
+
+        <br>
+
+
+        <!-- ======================================================================
+             PARTE 2: OPCIONES MÚLTIPLES (RADIO, CHECKBOX, SELECT, DATALIST)
+             ====================================================================== -->
+        <fieldset>
+            <legend>2. Selección de Opciones</legend>
+
+
+            <!-- RADIO BUTTONS: Para elegir UNA SOLA opción entre varias.
+                 TRUCO CLAVE: Todos los radio de un mismo grupo DEBEN tener el mismo atributo name="turno".
+                 El atributo value es el dato real que se envía al servidor si el usuario marca esa opción. -->
+            <!-- Un grupo de opciones se envuelve en su propio fieldset + legend:
+                 así el lector de pantalla lee la pregunta junto a cada opción. -->
+            <fieldset>
+                <legend>Elige tu turno de clase (solo uno):</legend>
+                <input type="radio" id="manana" name="turno" value="manana" checked>
+                <label for="manana">Mañana</label><br>
+
+                <input type="radio" id="tarde" name="turno" value="tarde">
+                <label for="tarde">Tarde</label><br>
+
+                <input type="radio" id="noche" name="turno" value="noche">
+                <label for="noche">Noche</label>
+            </fieldset>
+
+
+            <!-- CHECKBOX: Para marcar VARIAS opciones independientes (o aceptar términos). -->
+            <fieldset>
+                <legend>¿Qué lenguajes conoces? (puedes marcar varios):</legend>
+                <input type="checkbox" id="html" name="lenguajes" value="html" checked>
+                <label for="html">HTML5</label><br>
+
+                <input type="checkbox" id="css" name="lenguajes" value="css">
+                <label for="css">CSS3</label><br>
+
+                <input type="checkbox" id="js" name="lenguajes" value="javascript">
+                <label for="js">JavaScript</label>
+            </fieldset>
+
+
+            <!-- SELECT y OPTION: Menú desplegable clásico. -->
+            <p>
+                <label for="pais">Selecciona tu país:</label><br>
+                <select id="pais" name="usuario_pais">
+                    <option value="">-- Elige una opción --</option>
+                    <!-- optgroup: Agrupa opciones dentro del desplegable -->
+                    <optgroup label="Europa">
+                        <option value="es" selected>España</option>
+                        <option value="pt">Portugal</option>
+                    </optgroup>
+                    <optgroup label="América">
+                        <option value="mx">México</option>
+                        <option value="ar">Argentina</option>
+                    </optgroup>
+                </select>
+            </p>
+
+
+            <!-- DATALIST: Input de texto con sugerencias de autocompletado (el usuario puede escribir libremente). -->
+            <p>
+                <label for="navegador">Tu navegador favorito (escribe o elige):</label><br>
+                <input list="lista-navegadores" id="navegador" name="usuario_navegador">
+                <datalist id="lista-navegadores">
+                    <option value="Google Chrome">
+                    <option value="Mozilla Firefox">
+                    <option value="Microsoft Edge">
+                    <option value="Safari">
+                </datalist>
+            </p>
+        </fieldset>
+
+
+        <br>
+
+
+        <!-- ======================================================================
+             PARTE 3: OTROS CONTROLES Y TEXTAREA
+             ====================================================================== -->
+        <fieldset>
+            <legend>3. Archivos, Controles Especiales y Texto Largo</legend>
+
+
+            <p>
+                <label for="color">Color favorito:</label>
+                <!-- type="color": Abre un selector de color -->
+                <input type="color" id="color" name="usuario_color" value="#0055ff">
+            </p>
+
+
+            <p>
+                <label for="nivel">Nivel de satisfacción (0 a 10):</label>
+                <!-- type="range": Barra deslizante -->
+                <input type="range" id="nivel" name="usuario_satisfaccion" min="0" max="10" value="8">
+            </p>
+
+
+            <p>
+                <label for="archivo">Subir entrega en PDF:</label><br>
+                <!-- type="file": Permite adjuntar archivos. accept filtra el tipo de archivo permitido. -->
+                <input type="file" id="archivo" name="usuario_archivo" accept=".pdf,.doc,.docx">
+            </p>
+
+
+            <p>
+                <label for="comentarios">Comentarios adicionales:</label><br>
+                <!-- textarea: Caja de texto multilínea. rows y cols definen su tamaño inicial. -->
+                <textarea id="comentarios" name="usuario_comentarios" rows="4" cols="40" placeholder="Escribe aquí tus dudas..."></textarea>
+            </p>
+        </fieldset>
+
+
+        <br>
+
+
+        <!-- ======================================================================
+             PARTE 4: BOTONES DEL FORMULARIO
+             ====================================================================== -->
+        <!-- button type="submit": Envía el formulario (activa las validaciones required). -->
+        <button type="submit">Enviar Formulario</button>
+
+
+        <!-- button type="reset": Borra todo lo escrito y devuelve el formulario a su estado inicial. -->
+        <button type="reset">Limpiar Campos</button>
+
+
+        <!-- button type="button": Botón neutro que no hace nada por sí solo (se programa con JavaScript). -->
+        <button type="button" onclick="alert('¡Hola! Esto es un botón normal.')">Botón de prueba</button>
+
+
+    </form>
+
+
+    <hr>
+
+
+    <!-- ======================================================================
+         PARTE 5: ETIQUETAS AVANZADAS DE ESTADO Y VENTANAS MODALES
+         ====================================================================== -->
+    <h2>4. Barras de Progreso y Ventanas Emergentes</h2>
+
+
+    <!-- progress: Representa el progreso de una tarea (ej. una descarga o carga). -->
+    <p>Progreso del curso de HTML: <progress value="100" max="100">100%</progress> (¡Completado!)</p>
+
+
+    <!-- meter: Representa una medida escalar dentro de un rango conocido (ej. espacio en disco o nota). -->
+    <p>Nota media actual: <meter value="8.5" min="0" max="10" low="5" high="8" optimum="10">8.5 de 10</meter></p>
+
+
+    <!-- dialog: Crea una ventana emergente (modal) nativa sin librerías externas.
+         Está oculta hasta que la abrimos con showModal() (esto es JavaScript, lo verás más adelante). -->
+    <button type="button" onclick="document.getElementById('miModal').showModal()">Abrir ventana</button>
+
+    <dialog id="miModal">
+        <h3>¡Felicidades!</h3>
+        <p>Ya tienes los 4 niveles de HTML guardados y comentados en tu VS Code.</p>
+        <button type="button" onclick="document.getElementById('miModal').close()">Cerrar ventana</button>
+    </dialog>
+
+
+</body>
+</html>

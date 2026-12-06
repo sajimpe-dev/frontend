@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     NIVEL 2: LISTAS (COMPLETO), ENLACES Y MULTIMEDIA
+     Archivo: 02-navegacion-y-multimedia.html
+     ========================================================================== -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel 2: Listas, Enlaces y Multimedia</title>
+</head>
+<body>
+
+
+    <!-- id="inicio": Etiqueta de dirección única para volver arriba con un enlace ancla -->
+    <h1 id="inicio">Guía de HTML: Nivel 2</h1>
+
+
+    <!-- ======================================================================
+         SECCIÓN A: LISTAS (Desordenadas, Ordenadas, Atributos, Anidadas y Definición)
+         ====================================================================== -->
+    <h2>1. Tipos de Listas</h2>
+
+
+    <!-- 1.1 LISTA DESORDENADA (<ul>) -->
+    <!-- Se usa cuando el orden no importa. Muestra viñetas (puntos) por defecto.
+         REGLA DE ORO: Dentro de <ul> o <ol> solo pueden ir etiquetas <li> como hijos directos. -->
+    <h3>Lista de la compra (Desordenada - &lt;ul&gt;)</h3>
+    <ul>
+        <!-- li (List Item): Cada elemento de la lista -->
+        <li>Pan integral</li>
+        <li>Leche</li>
+        <li>Huevos</li>
+    </ul>
+
+
+    <!-- 1.2 LISTA ORDENADA (<ol>) Y SUS ATRIBUTOS -->
+    <!-- Se usa cuando el orden sí importa (pasos, rankings, meses). -->
+    <h3>Pasos para hacer café (Ordenada básica - &lt;ol&gt;)</h3>
+    <ol>
+        <li>Calentar el agua</li>
+        <li>Poner el café en el filtro</li>
+        <li>Verter el agua caliente</li>
+    </ol>
+
+
+    <!-- Atributo type en <ol>: Cambia el tipo de marcador sin usar CSS.
+         Valores posibles:
+         - type="1" -> Números (1, 2, 3...) [Por defecto]
+         - type="a" -> Letras minúsculas (a, b, c...)
+         - type="A" -> Letras mayúsculas (A, B, C...)
+         - type="i" -> Números romanos en minúscula (i, ii, iii...)
+         - type="I" -> Números romanos en mayúscula (I, II, III...) -->
+    <h3>Meses con letras minúsculas (&lt;ol type="a"&gt;)</h3>
+    <ol type="a">
+        <li>Enero</li>
+        <li>Febrero</li>
+        <li>Marzo</li>
+        <li>Abril</li>
+    </ol>
+
+
+    <!-- Atributo start: Indica en qué número o letra empieza a contar -->
+    <h3>Meses en mayúsculas empezando por la C (&lt;ol type="A" start="3"&gt;)</h3>
+    <ol type="A" start="3">
+        <li>Marzo</li>
+        <li>Abril</li>
+        <li>Mayo</li>
+    </ol>
+
+
+    <!-- Atributo reversed: Invierte la numeración (cuenta atrás) -->
+    <h3>Cuenta atrás (&lt;ol reversed&gt;)</h3>
+    <ol reversed>
+        <li>Lanzamiento</li>
+        <li>Uno</li>
+        <li>Dos</li>
+        <li>Tres</li>
+    </ol>
+
+
+    <!-- 1.3 LISTAS ANIDADAS (Sublistas) -->
+    <!-- Para meter una lista dentro de otra, la sublista DEBE ir dentro de un <li> -->
+    <h3>Temario del curso (Lista Anidada)</h3>
+    <ul>
+        <li>Módulo 1: HTML
+            <ul>
+                <li>Etiquetas básicas</li>
+                <li>Listas y enlaces
+                    <ol type="i">
+                        <li>Listas simples</li>
+                        <li>Listas con atributos</li>
+                    </ol>
+                </li>
+            </ul>
+        </li>
+        <li>Módulo 2: CSS</li>
+    </ul>
+
+
+    <!-- 1.4 LISTA DE DEFINICIONES (<dl>) -->
+    <!-- Funciona como un diccionario o glosario de términos. No usa <li>. -->
+    <h3>Glosario web (Lista de Definición - &lt;dl&gt;)</h3>
+    <dl>
+        <!-- dt (Description Term): El término a definir -->
+        <dt>HTML</dt>
+        <!-- dd (Description Details): La explicación del término -->
+        <dd>Lenguaje de marcado que define la estructura de una página web.</dd>
+
+
+        <dt>Navegador</dt>
+        <dd>Programa (como Chrome o Firefox) que lee el HTML y lo dibuja en pantalla.</dd>
+    </dl>
+
+
+    <hr>
+
+
+    <!-- ======================================================================
+         SECCIÓN B: ENLACES (HIPERVÍNCULOS)
+         ====================================================================== -->
+    <h2>2. Enlaces (&lt;a&gt;)</h2>
+
+
+    <!-- href: Indica la ruta o dirección de destino -->
+    <p>
+        <!-- Enlace externo: target="_blank" abre en pestaña nueva.
+             rel="noopener noreferrer" protege tu página al abrir enlaces externos. -->
+        <a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener noreferrer">
+            Visitar la documentación oficial de MDN (abre en pestaña nueva)
+        </a>
+    </p>
+
+
+    <p>
+        <!-- Enlace relativo: Conecta con otro archivo dentro de tu misma carpeta -->
+        <a href="01-basico-y-texto.html">Ir a mis apuntes del Nivel 1</a>
+    </p>
+
+
+    <p>
+        <!-- Enlaces especiales: mailto: abre el correo, tel: inicia llamada en móviles -->
+        <a href="mailto:ejemplo@correo.com">Enviar un correo de prueba</a> |
+        <a href="tel:+34600000000">Llamar por teléfono</a>
+    </p>
+
+
+    <hr>
+
+
+    <!-- ======================================================================
+         SECCIÓN C: IMÁGENES Y MULTIMEDIA
+         ====================================================================== -->
+    <h2>3. Imágenes, Audio, Vídeo e Iframes</h2>
+
+
+    <!-- img: Etiqueta vacía (sin cierre).
+         src: Ruta de la imagen.
+         alt: Texto alternativo obligatorio (accesibilidad y SEO). -->
+    <h3>Imagen simple</h3>
+    <img src="https://picsum.photos/400/200" alt="Imagen aleatoria de paisaje de prueba" width="400" height="200">
+
+
+    <!-- figure y figcaption: Contenedor semántico para imágenes que llevan pie de foto -->
+    <h3>Imagen con pie de foto (&lt;figure&gt;)</h3>
+    <figure>
+        <img src="https://picsum.photos/400/250" alt="Otra imagen de muestra" width="400" height="250">
+        <figcaption>Figura 1: Ejemplo de imagen envuelta en una etiqueta figure.</figcaption>
+    </figure>
+
+
+    <!-- video y audio: Reproductores nativos de HTML5.
+         controls: Muestra los botones de reproducción, pausa y volumen. -->
+    <h3>Reproductor de Vídeo y Audio (Estructura)</h3>
+    <video width="320" height="180" controls>
+        <source src="mi-video.mp4" type="video/mp4">
+        Tu navegador no soporta la etiqueta de vídeo.
+    </video>
+    <br><br>
+    <audio controls>
+        <source src="mi-audio.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+
+    <!-- iframe: Incrusta otra página web (mapas, vídeos de YouTube, etc.) dentro de la tuya -->
+    <h3>Contenido incrustado (&lt;iframe&gt;)</h3>
+    <iframe
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-3.7300%2C40.3900%2C-3.6700%2C40.4400&amp;layer=mapnik"
+        width="400"
+        height="250"
+        title="Mapa de ejemplo de Madrid">
+    </iframe>
+
+
+    <hr>
+
+
+    <!-- Enlace ancla: Al usar # busca el elemento que tenga ese mismo id en la página.
+         aria-hidden="true": oculta el emoji a los lectores de pantalla (si no, lo leerían en voz alta). -->
+    <p><a href="#inicio"><span aria-hidden="true">⬆️</span> Volver arriba del todo</a></p>
+
+
+</body>
+</html>

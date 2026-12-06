@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     NIVEL 3: ESTRUCTURA SEMÁNTICA (HTML5) Y TABLAS
+     Archivo: 03-semantica-y-tablas.html
+     ========================================================================== -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel 3: Semántica y Tablas</title>
+</head>
+<body>
+
+
+    <!-- ======================================================================
+         PARTE 1: ESTRUCTURA SEMÁNTICA DE UNA PÁGINA WEB
+         Sustituyen a los antiguos <div> genéricos para decirle a Google y a los
+         lectores de pantalla qué función cumple cada bloque de la web.
+         ====================================================================== -->
+
+
+    <!-- header: Cabecera de la página (o de una sección). Suele llevar el logo y el título. -->
+    <header>
+        <h1>Guía de HTML: Nivel 3 (Semántica y Tablas)</h1>
+        <p>Estructura profesional de un documento HTML5</p>
+
+
+        <!-- nav: Contenedor exclusivo para los enlaces de navegación principales (menús). -->
+        <nav>
+            <ul>
+                <li><a href="#semantica">Etiquetas Semánticas</a></li>
+                <li><a href="#tablas">Tablas de Datos</a></li>
+                <li><a href="#acordeon">Desplegables Nativos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <hr>
+
+
+    <!-- main: Contenido PRINCIPAL y único de la página.
+         Regla: Solo debe haber un <main> visible por página y no debe incluir menús ni pies de página repetidos. -->
+    <main>
+
+
+        <!-- section: Agrupa contenido que comparte una misma temática (como un capítulo). -->
+        <section id="semantica">
+            <h2>1. Bloques Semánticos en Acción</h2>
+
+
+            <!-- article: Contenido independiente que tendría sentido por sí solo si lo sacaras
+                 de la web (ej. una noticia, una entrada de blog, un comentario o la ficha de un producto). -->
+            <article>
+                <h3>¿Por qué importa la semántica?</h3>
+                <p>Aunque visualmente un <code>&lt;article&gt;</code> y un <code>&lt;div&gt;</code> se ven iguales sin CSS,
+                   las etiquetas semánticas mejoran el posicionamiento en buscadores (SEO) y la accesibilidad.</p>
+
+                <!-- time: Representa una fecha u hora legible tanto para humanos como para máquinas (datetime). -->
+                <p><small>Publicado el <time datetime="2026-11-25">25 de noviembre de 2026</time></small></p>
+            </article>
+
+
+            <!-- aside: Contenido secundario o relacionado indirectamente con el contenido principal
+                 (ej. una barra lateral, publicidad, enlaces relacionados o biografía del autor). -->
+            <aside>
+                <h3>Nota rápida (Esto es un &lt;aside&gt;)</h3>
+                <p>Recuerda que <code>&lt;div&gt;</code> sigue siendo válido, pero úsalo solo cuando no exista una etiqueta semántica adecuada.</p>
+            </aside>
+        </section>
+
+
+        <hr>
+
+
+        <!-- ======================================================================
+             PARTE 2: TABLAS DE DATOS
+             Las tablas sirven SOLO para mostrar datos tabulados (horarios, facturas,
+             clasificaciones), NUNCA para maquetar el diseño de una web.
+             ====================================================================== -->
+        <section id="tablas">
+            <h2>2. Tablas en HTML</h2>
+
+
+            <!-- table: Contenedor principal de la tabla.
+                 Nota: border="1" es un atributo antiguo, lo ponemos aquí solo para ver
+                 las líneas de las celdas sin usar CSS. -->
+            <table border="1">
+                <!-- caption: Título o leyenda descriptiva de la tabla (siempre va justo tras <table>). -->
+                <caption>Horario de Clases - Lenguaje de Marcas</caption>
+
+
+                <!-- thead: Agrupa las filas de cabecera de la tabla. -->
+                <thead>
+                    <!-- tr (Table Row): Define una FILA de la tabla. -->
+                    <tr>
+                        <!-- th (Table Header): Celda de cabecera (sale en negrita y centrada por defecto).
+                             scope="col": indica a los lectores de pantalla que es la cabecera de esa COLUMNA. -->
+                        <th scope="col">Hora</th>
+                        <th scope="col">Lunes</th>
+                        <th scope="col">Martes</th>
+                        <th scope="col">Miércoles</th>
+                    </tr>
+                </thead>
+
+
+                <!-- tbody: Agrupa el cuerpo principal de los datos de la tabla. -->
+                <tbody>
+                    <tr>
+                        <!-- td (Table Data): Celda normal de datos. -->
+                        <td>09:00 - 10:00</td>
+                        <td>HTML Básico</td>
+                        <td>Listas</td>
+                        <td>Tablas</td>
+                    </tr>
+                    <tr>
+                        <td>10:00 - 11:00</td>
+                        <!-- colspan="2": Hace que esta celda ocupe el ancho de 2 COLUMNAS hacia la derecha. -->
+                        <td colspan="2">Taller Práctico en VS Code (ocupa 2 columnas)</td>
+                        <!-- rowspan="2": Hace que esta celda ocupe el alto de 2 FILAS hacia abajo. -->
+                        <td rowspan="2">Examen Parcial (ocupa 2 filas)</td>
+                    </tr>
+                    <tr>
+                        <td>11:00 - 12:00</td>
+                        <td>Tutoría</td>
+                        <td>Repaso</td>
+                        <!-- Aquí NO ponemos tercer <td> porque ese hueco ya lo ocupa el rowspan de la fila anterior -->
+                    </tr>
+                </tbody>
+
+
+                <!-- tfoot: Pie de la tabla (ideal para totales, resúmenes o notas al pie). -->
+                <tfoot>
+                    <tr>
+                        <td colspan="4">Total horas semanales: 9 horas lectivas</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+
+        <hr>
+
+
+        <!-- ======================================================================
+             PARTE 3: ELEMENTOS INTERACTIVOS SIN JAVASCRIPT
+             ====================================================================== -->
+        <section id="acordeon">
+            <h2>3. Desplegables Nativos (&lt;details&gt;)</h2>
+
+
+            <!-- details y summary: Crean un widget desplegable que se abre y cierra al hacer clic. -->
+            <details>
+                <!-- summary: El texto visible en el que el usuario hace clic. -->
+                <summary>Haz clic aquí para ver un truco sobre tablas</summary>
+                <p>Cuando uses <code>colspan="2"</code> en una fila, recuerda borrar una celda (<code>&lt;td&gt;</code>)
+                   de esa misma fila para que la tabla no se descoloque por la derecha.</p>
+            </details>
+        </section>
+
+
+    </main>
+
+
+    <hr>
+
+
+    <!-- footer: Pie de página. Suele llevar el copyright, aviso legal, contacto y enlaces secundarios. -->
+    <footer>
+        <p>&copy; 2026 Mis Apuntes de HTML - Nivel 3</p>
+        <p><a href="02-navegacion-y-multimedia.html"><span aria-hidden="true">⬅️</span> Volver al Nivel 2</a></p>
+    </footer>
+
+
+</body>
+</html>
