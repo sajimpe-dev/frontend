@@ -11,6 +11,9 @@ Mis apuntes de HTML del Grado Superior en DAM, escritos y comentados por mí mie
 3. `03-semantica-y-tablas.html`: etiquetas semánticas de HTML5, tablas y desplegables
 4. `04-formularios-y-avanzado.html`: formularios, validación, progress, meter y dialog
 
+## Playground
+Mis experimentos: ver [playground](playground/)
+
 ## Qué he aprendido
 - A estructurar un documento HTML5 correctamente
 - A usar etiquetas semánticas en lugar de `div` genéricos
@@ -28,6 +31,9 @@ My HTML study notes from my Higher Technician Degree in Multiplatform Applicatio
 2. `02-navegacion-y-multimedia.html`: lists, links, images, audio, video and iframes
 3. `03-semantica-y-tablas.html`: HTML5 semantic tags, tables and native dropdowns
 4. `04-formularios-y-avanzado.html`: forms, validation, progress, meter and dialog
+
+## Playground
+My experiments: see [playground](playground/)
 
 ## What I learned
 - How to structure an HTML5 document properly
