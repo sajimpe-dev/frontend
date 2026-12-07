@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Color-Changing Confetti Button</title>
+        <style>
+            button {
+                font-size: 36px;
+                padding: 18px 36px;
+                border: none;
+                border-radius: 12px;
+                /* Use --color, or tomato if it is not set */
+                background: var(--color, tomato);
+                color: white;
+                /* 3D edge below the button, using --shadow */
+                box-shadow: 0 8px 0 var(--shadow, darkred);
+                /* Smooth the press and release */
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+            button:active {
+                /* Pressed: move down and remove the shadow */
+                box-shadow: none;
+                transform: translateY(8px);
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Best button ever</h1>
+        <button type="button">free confetti</button>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+        <script>
+            // Get the button from the page
+            const button = document.querySelector("button");
+            let clicks = 0;
+            // Run this code every time the button is clicked
+            button.addEventListener("click", () => {
+                // Pick a random hue (0-359)
+                const hue = Math.floor(Math.random() * 360);
+                // Set the button color
+                button.style.setProperty("--color", `hsl(${hue}, 80%, 55%)`);
+                // Set a darker shadow with the same hue
+                button.style.setProperty("--shadow", `hsl(${hue}, 80%, 35%)`);
+                // Launch confetti every 5 clicks
+                clicks++;
+                if (clicks % 5 === 0) {
+                    // disableForReducedMotion: no confetti for users who asked their system for less motion
+                    confetti({ particleCount: 100, spread: 70, disableForReducedMotion: true });
+                }
+            });
+        </script>
+    </body>
+</html>
