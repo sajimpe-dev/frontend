@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat card</title>
+    <!-- Link to the CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Outer box: stays still and detects the mouse.
+         tabindex="0": lets keyboard users reach the card with Tab (and flip it) -->
+    <div class="card" tabindex="0">
+        <!-- Inner box: this is the part that flips -->
+        <div class="card-inner">
+            <div class="card-front">
+                <!-- Emoji box, styled with the "emoji" class.
+                     role="img" + aria-label: screen readers say this text instead of the emoji names -->
+                <div class="emoji" role="img" aria-label="A cat with a briefcase">🐱💼</div>
+                <h2>Mr. Whiskers</h2>
+                <p>Senior Napping Consultant</p>
+            </div>
+            <div class="card-back">
+                <h3>Skills</h3>
+                <ul>
+                    <li>Knocking things off tables</li>
+                    <li>Walking on keyboards</li>
+                    <li>Napping 18h a day</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

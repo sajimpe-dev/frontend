@@ -1,0 +1,54 @@
+body {
+    margin: 0; /* Removes the default margin so 100vh fits without a scrollbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #dbd8f0;
+    font-family: Helvetica, Arial, sans-serif;
+    color: aliceblue;
+}
+.card {
+    width: 250px;
+    height: 350px;
+    perspective: 1000px; /* Gives 3D depth to the flip */
+}
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d; /* Keeps the faces in 3D */
+}
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Hides the face when it's turned away */
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.card-front {
+    background: #3587A4;
+}
+.card-back {
+    background: #fcaa67;
+    color: #3b2a1a; /* Dark text: light text was hard to read on orange */
+    transform: rotateY(180deg); /* Back face starts turned away */
+}
+/* Flip the card on hover, or when it gets keyboard focus */
+.card:hover .card-inner,
+.card:focus .card-inner {
+    transform: rotateY(180deg);
+}
+.emoji {
+    font-size: 80px;
+}
+ul {
+    padding-left: 20px;
+    line-height: 1.5;
+}
