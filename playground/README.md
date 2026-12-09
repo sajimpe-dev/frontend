@@ -3,9 +3,9 @@
 🇪🇸 **Español** | 🇬🇧 [English](#english)
 
 ## Qué es
-Mis experimentos de HTML, CSS y JavaScript.
+Mis prácticas de HTML, CSS y JavaScript.
 
-## Experimentos
+## Prácticas
 
 ### 1. Color-Changing Confetti Button
 Botón que cambia de color y lanza confeti cada 5 clics. [Verlo en vivo](https://sajimpe-dev.github.io/frontend/playground/confetti-button.html)
@@ -26,9 +26,9 @@ Tarjeta que se gira en 3D al pasar el ratón por encima. [Verla en vivo](https:/
 ## English
 
 ## About
-My HTML, CSS and JavaScript experiments.
+My HTML, CSS and JavaScript practice projects.
 
-## Experiments
+## Practice projects
 
 ### 1. Color-Changing Confetti Button
 A button that changes color and launches confetti every 5 clicks. [See it live](https://sajimpe-dev.github.io/frontend/playground/confetti-button.html)
