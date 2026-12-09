@@ -37,7 +37,7 @@ A button that changes color and launches confetti every 5 clicks. [See it live](
 - How to use CSS variables and change them with JavaScript
 - How to use an external library (canvas-confetti)
 
-### 2. Cat Card
+### 2. Flip Card
 A card that flips in 3D when you hover over it. [See it live](https://sajimpe-dev.github.io/frontend/playground/cat-card/)
 
 **What I learned:**
