@@ -1,0 +1,42 @@
+/* Page: same colors as my cat card */
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    background: #dbd8f0;
+    padding: 20px;
+}
+
+/* Lines around every cell */
+table, th, td {
+    border: 1px solid #999;
+    border-collapse: collapse;
+    padding: 8px;
+}
+
+/* White table, like a card */
+table {
+    background: white;
+}
+
+/* Titles in my blue */
+th {
+    background: #3587A4;
+    color: white;
+}
+
+/* Boxes fill their cell */
+input, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+    font-family: inherit;
+}
+
+/* Buttons */
+button {
+    background: #3587A4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+}

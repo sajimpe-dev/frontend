@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <table>
+        <tr>
+            <th colspan="4">Shopping Cart</th>
+        </tr>
+        <tr>
+            <td><label for="newProduct">Add product</label></td>
+            <td colspan="2"><input type="text" id="newProduct" placeholder="Product name"></td>
+            <td><button type="button" onclick="addProduct()">Add</button></td>
+        </tr>
+        <tr>
+            <td>Edit</td>
+            <td><input type="number" id="position" placeholder="Position" aria-label="Position"></td>
+            <td><input type="text" id="newText" placeholder="New name" aria-label="New name"></td>
+            <td><button type="button" onclick="modifyProduct()">Edit</button></td>
+        </tr>
+        <tr>
+            <th colspan="4">Product list</th>
+        </tr>
+        <tr>
+            <td colspan="3"><textarea id="output" rows="6" readonly></textarea></td>
+            <td><button type="button" onclick="showProducts()">Show</button></td>
+        </tr>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+</html>
